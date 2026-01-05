@@ -1,0 +1,31 @@
+
+
+
+Option 1 (best): Python one-liner download (uses token, handles gated)
+
+This avoids CLI + avoids system-package mess if you run it in a venv (recommended).
+
+1) Create a venv (safe)
+python3 -m venv ~/hf-venv
+source ~/hf-venv/bin/activate
+pip install -U pip huggingface_hub
+
+2) Set your token (if gated)
+export HF_TOKEN="hf_XXXXXXXXXXXXXXXXXXXX"
+
+3) Download the GGUF file
+mkdir -p ~/models && cd ~/models
+
+python - <<'PY'
+import os
+from huggingface_hub import hf_hub_download
+
+path = hf_hub_download(
+    repo_id="TheBloke/Llama-2-7B-Chat-GGUF",
+    filename="llama-2-7b-chat.Q2_K.gguf",
+    token=os.environ.get("HF_TOKEN"),
+    local_dir=".",
+    local_dir_use_symlinks=False
+)
+print("Downloaded to:", path)
+PY
